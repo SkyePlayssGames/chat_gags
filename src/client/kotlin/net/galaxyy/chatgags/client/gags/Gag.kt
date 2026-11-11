@@ -1,11 +1,20 @@
 package net.galaxyy.chatgags.client.gags
 
 import com.mojang.serialization.Codec
+import com.mojang.serialization.JsonOps
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import net.galaxyy.chatgags.client.gags.Gag.CustomGag
+import net.galaxyy.chatgags.client.ChatGagsClient.LOGGER
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.DummyFileAttributes
 import net.minecraft.util.RandomSource
-import java.util.Locale
+import net.minecraft.world.level.storage.LevelResource
+import java.io.File
+import java.nio.file.Path
+import java.nio.file.attribute.BasicFileAttributes
+import java.nio.file.attribute.FileAttribute
 import java.util.Locale.getDefault
+import kotlin.io.path.createDirectories
+import kotlin.io.path.createDirectory
 
 open class Gag(private val name: String, val covers: List<String>) {
     var PUNCTUATION: List<Char>
@@ -72,6 +81,31 @@ open class Gag(private val name: String, val covers: List<String>) {
                 Codec.list(Codec.STRING).fieldOf("words").forGetter(CustomGag::covers),
                 Codec.STRING.fieldOf("type").forGetter(CustomGag::type)
             ).apply(builder, ::CustomGag) }
+        }
+
+        fun saveInGeneratedFolder(level: ServerLevel, namespace: String): Boolean {
+            try {
+                var path: Path = level.server.getWorldPath(LevelResource.GENERATED_DIR)
+                path = path.resolve(namespace.lowercase(getDefault()).replace(" ", "_"))
+                path = path.resolve("gags")
+                path.createDirectories()
+                path = path.resolve(name.lowercase(getDefault()).replace(" ", "_") + ".json")
+                LOGGER.info(path.toString())
+
+                val file = File(path.toUri())
+                file.createNewFile()
+
+                val json = CODEC.encodeStart(JsonOps.INSTANCE, this)
+                if (json.isError) {
+                    LOGGER.error(json.error().get().message()); return false
+                }
+
+                file.writeText(json.result().get().asJsonObject.toString())
+                return true
+            } catch (e: Exception) {
+                LOGGER.error(e.toString())
+                return false
+            }
         }
     }
 }

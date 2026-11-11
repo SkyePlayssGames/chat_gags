@@ -2,22 +2,18 @@ package net.galaxyy.chatgags.client.events
 
 import com.mojang.authlib.GameProfile
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
-import net.galaxyy.chatgags.ChatGags
 import net.galaxyy.chatgags.client.gags.Gag
 import net.galaxyy.chatgags.client.gags.Gags
 import net.galaxyy.chatgags.client.interfaces.HasGags
 import net.minecraft.client.Minecraft
-import net.minecraft.commands.Commands
 import net.minecraft.network.chat.ChatType
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.PlayerChatMessage
 import net.minecraft.network.chat.TextColor
 import java.time.Instant
-import java.util.Locale
 import java.util.Locale.getDefault
 import java.util.UUID
 import kotlin.text.lowercase
-import kotlin.uuid.Uuid
 
 class ReceiveChatMessageEvent : ClientReceiveMessageEvents.AllowChat {
     override fun allowReceiveChatMessage(

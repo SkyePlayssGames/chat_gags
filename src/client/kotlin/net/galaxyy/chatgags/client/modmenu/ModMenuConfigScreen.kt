@@ -1,17 +1,12 @@
 package net.galaxyy.chatgags.client.modmenu
 
-import net.galaxyy.chatgags.ChatGags.id
 import net.galaxyy.chatgags.client.interfaces.HasGags
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.Button.CreateNarration
 import net.minecraft.client.gui.components.toasts.SystemToast
 import net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.MutableComponent
-import java.util.function.Supplier
 
 class ModMenuConfigScreen : Screen(Component.literal("Chat Gags Config")) {
     val selfGagButton: Button = Button.Builder(

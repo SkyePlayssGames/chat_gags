@@ -2,7 +2,7 @@ package net.galaxyy.chatgags.client.gags
 
 import com.google.gson.Gson
 import com.mojang.serialization.JsonOps
-import net.galaxyy.chatgags.ChatGags
+import net.galaxyy.chatgags.client.ChatGagsClient
 import net.galaxyy.chatgags.client.gags.Gags.NameToGagMap
 import net.galaxyy.chatgags.client.gags.Gags.VanillaGags
 import net.galaxyy.chatgags.client.gags.Gags.resourcePackGags
@@ -21,7 +21,7 @@ object GagReloadListener : ResourceManagerReloadListener {
             val resourceJson = Gson().fromJson(resource.open().readAllBytes().decodeToString(), com.google.gson.JsonObject::class.java)
             val customGag = Gag.CustomGag.CODEC.parse(JsonOps.INSTANCE, resourceJson)
             if (customGag.isError) {
-                ChatGags.LOGGER.error("Error loading malformed gag $identifier")
+                ChatGagsClient.LOGGER.error("Error loading malformed gag $identifier")
             } else {
                 Gags.tryUpdateResourcePackGag(customGag.orThrow, identifier.namespace)
             }

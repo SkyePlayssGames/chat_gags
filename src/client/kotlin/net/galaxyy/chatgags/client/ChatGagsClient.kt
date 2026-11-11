@@ -6,23 +6,21 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
 import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader
-import net.galaxyy.chatgags.ChatGags.id
 import net.galaxyy.chatgags.client.commands.GagArgumentType
 import net.galaxyy.chatgags.client.commands.GagCommands
 import net.galaxyy.chatgags.client.commands.GagSuggestions
-import net.galaxyy.chatgags.client.events.AllowChatMessageEvent
-import net.galaxyy.chatgags.client.events.AllowCommandEvent
-import net.galaxyy.chatgags.client.events.ModifyChatMessageEvent
-import net.galaxyy.chatgags.client.events.ModifyCommandEvent
-import net.galaxyy.chatgags.client.events.ReceiveChatMessageEvent
+import net.galaxyy.chatgags.client.events.*
 import net.galaxyy.chatgags.client.gags.GagReloadListener
-import net.minecraft.commands.arguments.EntityArgument
 import net.minecraft.commands.synchronization.SingletonArgumentInfo
+import net.minecraft.resources.Identifier
 import net.minecraft.server.packs.PackType
+import org.slf4j.LoggerFactory
 
 object ChatGagsClient : ClientModInitializer {
+	const val MOD_ID: String = "chat_gags"
+
+	val LOGGER = LoggerFactory.getLogger(MOD_ID)
 	override fun onInitializeClient() {
 		ArgumentTypeRegistry.registerArgumentType(
 			id("gag"),
@@ -51,6 +49,9 @@ object ChatGagsClient : ClientModInitializer {
 			)
 		}
 	}
+
+	fun id(path: String): Identifier
+			= Identifier.fromNamespaceAndPath(MOD_ID, path)
 
 	//TODO: Setting for letting others gag you
 

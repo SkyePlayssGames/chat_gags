@@ -13,6 +13,12 @@
 	"icon": "assets/chat_gags/icon.png",
 	"environment": "client",
 	"entrypoints": {
+		"main": [
+			{
+				"value": "net.galaxyy.chatgags.client.ChatGags",
+				"adapter": "kotlin"
+			}
+		],
 		"client": [
 			{
 				"value": "net.galaxyy.chatgags.client.ChatGagsClient",

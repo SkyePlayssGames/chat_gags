@@ -1,20 +1,7 @@
 package net.galaxyy.chatgags.client.gags
 
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.internal.readJson
-import kotlinx.serialization.json.jsonNull
-import kotlinx.serialization.json.jsonPrimitive
-import net.galaxyy.chatgags.ChatGags
-import net.galaxyy.chatgags.ChatGags.LOGGER
-import net.galaxyy.chatgags.ChatGags.MOD_ID
-import net.galaxyy.chatgags.ChatGags.id
-import net.minecraft.client.Minecraft
-import java.util.logging.Logger
+import net.galaxyy.chatgags.client.ChatGagsClient.LOGGER
+import net.galaxyy.chatgags.client.ChatGagsClient.MOD_ID
 
 object Gags {
     val NameToGagMap: HashMap<String, Gag> = HashMap()
@@ -47,7 +34,7 @@ object Gags {
             return
         }
         val name = customGag.name
-        if (customGag.covers == listOf<String>() && customGag.type != "remove") {
+        if (customGag.covers == listOf<String>() && customGag.type != "delete") {
             LOGGER.error("No elements found in words for gag $name")
             return
         }
