@@ -3,6 +3,7 @@ package net.galaxyy.chatgags.client.commands
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
+import net.galaxyy.chatgags.client.ChatGagsClient.MOD_ID
 import net.galaxyy.chatgags.client.gags.Gag
 import net.galaxyy.chatgags.client.gags.Gags
 import net.galaxyy.chatgags.client.interfaces.HasGags
@@ -30,13 +31,27 @@ object GagCommands {
         return 1
     }
 
-    fun generateGag(context: CommandContext<CommandSourceStack>): Int {
-        return if (Gag.CustomGag(
-                StringArgumentType.getString(context, "name"),
-                StringArgumentType.getString(context, "words").split(';'),
-                "create"
-        )
-            .saveInGeneratedFolder(context.source.level, StringArgumentType.getString(context, "namespace")))
+    fun generateCreateGag(context: CommandContext<CommandSourceStack>): Int {
+        return generateGag(context, Gag.CustomGag(
+            StringArgumentType.getString(context, "name"),
+            StringArgumentType.getString(context, "words").split(';'),
+            "create"
+        ), StringArgumentType.getString(context, "namespace"))
+    }
+
+    fun generateAddGag(context: CommandContext<CommandSourceStack>): Int {
+        val correctGag = Gags.NameToGagMap.filterValues{ gag ->
+            gag.equals(context.getArgument("gag", Gag::class.java))
+        }.values.first()
+        return generateGag(context, Gag.CustomGag(
+            correctGag.getName(false),
+            StringArgumentType.getString(context, "words").split(';'),
+            "add"
+        ), correctGag.getName(true).substringBefore('+', MOD_ID))
+    }
+
+    fun generateGag(context: CommandContext<CommandSourceStack>, customGag: Gag.CustomGag, namespace: String): Int {
+        return if (customGag.saveInGeneratedFolder(context.source.level, namespace))
         {
             context.source.sendSuccess({ Component.literal("Gag generated successfully") }, false)
             0

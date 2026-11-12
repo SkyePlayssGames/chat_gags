@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader
 import net.galaxyy.chatgags.client.commands.GagArgumentType
 import net.galaxyy.chatgags.client.commands.GagCommands
-import net.galaxyy.chatgags.client.commands.GagSuggestions
+import net.galaxyy.chatgags.client.commands.GagSuggestionsClient
 import net.galaxyy.chatgags.client.events.*
 import net.galaxyy.chatgags.client.gags.GagReloadListener
 import net.minecraft.commands.synchronization.SingletonArgumentInfo
@@ -42,7 +42,7 @@ object ChatGagsClient : ClientModInitializer {
 				.executes(GagCommands::getGag)
 				.then(ClientCommands.literal("set")
 					.then(ClientCommands.argument("gag", GagArgumentType())
-						.suggests(GagSuggestions())
+						.suggests(GagSuggestionsClient())
 						.executes(GagCommands::setGag)
 					)
 				)

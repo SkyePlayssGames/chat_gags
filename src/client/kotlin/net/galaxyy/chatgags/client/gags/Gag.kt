@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.JsonOps
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.galaxyy.chatgags.client.ChatGagsClient.LOGGER
+import net.minecraft.commands.arguments.CompoundTagArgument
+import net.minecraft.commands.arguments.NbtTagArgument
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.DummyFileAttributes
 import net.minecraft.util.RandomSource
