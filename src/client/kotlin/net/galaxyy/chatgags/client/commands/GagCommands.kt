@@ -41,12 +41,45 @@ object GagCommands {
 
     fun generateAddGag(context: CommandContext<CommandSourceStack>): Int {
         val correctGag = Gags.NameToGagMap.filterValues{ gag ->
-            gag.equals(context.getArgument("gag", Gag::class.java))
+            gag == context.getArgument("gag", Gag::class.java)
         }.values.first()
         return generateGag(context, Gag.CustomGag(
             correctGag.getName(false),
             StringArgumentType.getString(context, "words").split(';'),
             "add"
+        ), correctGag.getName(true).substringBefore('+', MOD_ID))
+    }
+
+    fun generateRemoveGag(context: CommandContext<CommandSourceStack>): Int {
+        val correctGag = Gags.NameToGagMap.filterValues{ gag ->
+            gag == context.getArgument("gag", Gag::class.java)
+        }.values.first()
+        return generateGag(context, Gag.CustomGag(
+            correctGag.getName(false),
+            StringArgumentType.getString(context, "words").split(';'),
+            "remove"
+        ), correctGag.getName(true).substringBefore('+', MOD_ID))
+    }
+
+    fun generateReplaceGag(context: CommandContext<CommandSourceStack>): Int {
+        val correctGag = Gags.NameToGagMap.filterValues{ gag ->
+            gag == context.getArgument("gag", Gag::class.java)
+        }.values.first()
+        return generateGag(context, Gag.CustomGag(
+            correctGag.getName(false),
+            StringArgumentType.getString(context, "words").split(';'),
+            "replace"
+        ), correctGag.getName(true).substringBefore('+', MOD_ID))
+    }
+
+    fun generateDeleteGag(context: CommandContext<CommandSourceStack>): Int {
+        val correctGag = Gags.NameToGagMap.filterValues{ gag ->
+            gag == context.getArgument("gag", Gag::class.java)
+        }.values.first()
+        return generateGag(context, Gag.CustomGag(
+            correctGag.getName(false),
+            listOf(),
+            "delete"
         ), correctGag.getName(true).substringBefore('+', MOD_ID))
     }
 
