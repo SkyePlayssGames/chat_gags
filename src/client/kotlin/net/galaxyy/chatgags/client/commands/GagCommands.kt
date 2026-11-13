@@ -84,7 +84,7 @@ object GagCommands {
     }
 
     fun generateGag(context: CommandContext<CommandSourceStack>, customGag: Gag.CustomGag, namespace: String): Int {
-        return if (customGag.saveInGeneratedFolder(context.source.level, namespace))
+        return if (context.source.level.server.isSingleplayer && customGag.saveInGeneratedFolder(context.source.level, namespace))
         {
             context.source.sendSuccess({ Component.literal("Gag generated successfully") }, false)
             0

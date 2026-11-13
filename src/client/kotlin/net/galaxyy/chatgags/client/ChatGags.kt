@@ -5,8 +5,7 @@ import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.galaxyy.chatgags.client.commands.GagArgumentType
 import net.galaxyy.chatgags.client.commands.GagCommands
-import net.galaxyy.chatgags.client.commands.GagSuggestionsClient
-import net.galaxyy.chatgags.client.commands.GagSuggestionsServer
+import net.galaxyy.chatgags.client.commands.GagSuggestions
 import net.minecraft.commands.Commands
 
 object ChatGags : ModInitializer {
@@ -26,7 +25,7 @@ object ChatGags : ModInitializer {
 					)
 					.then(Commands.literal("add")
 						.then(Commands.argument("gag", GagArgumentType())
-							.suggests(GagSuggestionsServer())
+							.suggests(GagSuggestions.Server())
 							.then(Commands.argument("words", StringArgumentType.greedyString())
 								.executes(GagCommands::generateAddGag)
 							)
@@ -34,7 +33,7 @@ object ChatGags : ModInitializer {
 					)
 					.then(Commands.literal("remove")
 						.then(Commands.argument("gag", GagArgumentType())
-							.suggests(GagSuggestionsServer())
+							.suggests(GagSuggestions.Server())
 							.then(Commands.argument("words", StringArgumentType.greedyString())
 								.executes(GagCommands::generateRemoveGag)
 							)
@@ -42,7 +41,7 @@ object ChatGags : ModInitializer {
 					)
 					.then(Commands.literal("replace")
 						.then(Commands.argument("gag", GagArgumentType())
-							.suggests(GagSuggestionsServer())
+							.suggests(GagSuggestions.Server())
 							.then(Commands.argument("words", StringArgumentType.greedyString())
 								.executes(GagCommands::generateReplaceGag)
 							)
@@ -50,7 +49,7 @@ object ChatGags : ModInitializer {
 					)
 					.then(Commands.literal("delete")
 						.then(Commands.argument("gag", GagArgumentType())
-							.suggests(GagSuggestionsServer())
+							.suggests(GagSuggestions.Server())
 							.executes(GagCommands::generateDeleteGag)
 						)
 					)
