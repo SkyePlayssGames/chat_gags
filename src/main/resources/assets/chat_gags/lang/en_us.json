@@ -1,4 +1,14 @@
 {
+  "commands.chat_gags.generate.success": "Gag generated successfully",
+  "commands.chat_gags.generate.error.singleplayer": "This command is only available in singleplayer worlds",
+  "commands.chat_gags.generate.error.generic": "Generating gag failed",
+
+  "commands.chat_gags.gag.set.error.self": "You aren't allowed to set your own gag!",
+  "commands.chat_gags.gag.set.success": "You set your gag to %s",
+  "commands.chat_gags.gag.get.success": "You currently have this gag: %s",
+
+  "commands.chat_gags.remote.set_gag": "Your gag was changed to %s",
+
   "modmenu.nameTranslation.chat_gags": "Chat Gags",
   "modmenu.descriptionTranslation.chat_gags": "Client-side mod to let your friends restrict your speech",
   "modmenu.summaryTranslation.chat_gags": "Filter your speech :3",

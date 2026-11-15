@@ -11,7 +11,7 @@ import net.minecraft.commands.Commands
 object ChatGags : ModInitializer {
 
 	override fun onInitialize() {
-		CommandRegistrationCallback.EVENT.register { dispatcher, context, selection ->
+		CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
 			dispatcher.register(Commands.literal("generate")
 				.then(Commands.literal("gag")
 					.then(Commands.literal("create")

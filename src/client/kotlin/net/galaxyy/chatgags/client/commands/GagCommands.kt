@@ -16,18 +16,18 @@ import net.minecraft.world.entity.player.Player
 object GagCommands {
     fun setGag(context: CommandContext<FabricClientCommandSource>): Int {
         if (!(Minecraft.getInstance() as HasGags).`chat_gags$canSelfGag`()) {
-            context.source.sendError(Component.literal("You aren't allowed to set your own gag!"))
+            context.source.sendError(Component.translatable("commands.chat_gags.gag.set.error.self"))
             return 0
         }
         val gag: Gag = context.getArgument("gag", Gag::class.java)
         (Minecraft.getInstance() as HasGags).`chat_gags$setGag`(gag)
-        context.source.sendFeedback(Component.literal("You set your gag to " + gag.getName(false)))
+        context.source.sendFeedback(Component.translatable("commands.chat_gags.gag.set.success", gag.getName(false)))
         return 1
     }
 
     fun getGag(context: CommandContext<FabricClientCommandSource>): Int {
         val gag: Gag = (Minecraft.getInstance() as HasGags).`chat_gags$getGag`()
-        context.source.sendFeedback(Component.literal("You currently have this gag: " + gag.getName(false)))
+        context.source.sendFeedback(Component.translatable("commands.chat_gags.gag.get.success", gag.getName(false)))
         return 1
     }
 
@@ -84,12 +84,14 @@ object GagCommands {
     }
 
     fun generateGag(context: CommandContext<CommandSourceStack>, customGag: Gag.CustomGag, namespace: String): Int {
-        return if (context.source.level.server.isSingleplayer && customGag.saveInGeneratedFolder(context.source.level, namespace))
-        {
-            context.source.sendSuccess({ Component.literal("Gag generated successfully") }, false)
+        return if (context.source.level.server.isSingleplayer) {
+            context.source.sendFailure(Component.translatable("commands.chat_gags.generate.error.singleplayer"))
+            1
+        } else if (customGag.saveInGeneratedFolder(context.source.level, namespace)) {
+            context.source.sendSuccess({ Component.translatable("commands.chat_gags.generate.success") }, false)
             0
         } else {
-            context.source.sendFailure(Component.literal("Generating gag failed"))
+            context.source.sendFailure(Component.translatable("commands.chat_gags.generate.error.generic"))
             1
         }
     }
