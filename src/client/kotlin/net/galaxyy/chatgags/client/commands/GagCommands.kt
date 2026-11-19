@@ -84,7 +84,7 @@ object GagCommands {
     }
 
     fun generateGag(context: CommandContext<CommandSourceStack>, customGag: Gag.CustomGag, namespace: String): Int {
-        return if (context.source.level.server.isSingleplayer) {
+        return if (!context.source.level.server.isSingleplayer) {
             context.source.sendFailure(Component.translatable("commands.chat_gags.generate.error.singleplayer"))
             1
         } else if (customGag.saveInGeneratedFolder(context.source.level, namespace)) {
